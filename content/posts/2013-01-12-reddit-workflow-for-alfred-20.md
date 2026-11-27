@@ -21,8 +21,6 @@ Typing `r/` will list the top 'hot' items on Reddit, and `r/subreddit` will give
 
 _Update:_ The workflow has now been fixed to work with the release version of Alfred 2. Links should work again now.
 
-<div class="download">
-  <a href="/assets/downloads/Reddit.alfredworkflow.zip"><h2>Download Now</h2></a>
-</div>
+_Note: This download is no longer available._
 
 Download it now, and if you have any questions or suggestions, mention me on Twitter and I'll try to help.
