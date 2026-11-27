@@ -1,9 +1,8 @@
 baseURL = 'https://danpalmer.me/'
 locale = 'en-gb'
 title = 'Dan Palmer'
-timeZone = 'Europe/London'
+timeZone = 'Australia/Sydney'
 enableRobotsTXT = true
-enableGitInfo = true
 disableKinds = ["taxonomy", "term"]
 
 [permalinks]
@@ -20,5 +19,4 @@ disableKinds = ["taxonomy", "term"]
 
 [outputFormats]
   [outputFormats.RSS]
-    mediatype = "application/rss"
     baseName = "rss"
