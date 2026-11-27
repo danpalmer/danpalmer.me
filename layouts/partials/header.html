@@ -1,23 +1,26 @@
-<nav class="db flex justify-between pa3 ph5-l">
+{{- $isBlog := or .IsHome (eq .Section "posts") -}}
+{{- $isProjects := eq .Type "projects" -}}
+{{- $isCV := eq .Type "cv" -}}
+<nav class="flex justify-between pa3 ph5-l">
   <div class="dib w-25 v-mid">
     <a href="/" class="link dim">
-      <picture>
-        <img
-          class="dib w2 h2 br-100"
-          alt={{ .Site.Title }}
-          src="/images/danpalmer.jpg"
-        />
-      </picture>
+      <img
+        class="dib w2 h2 br-100"
+        alt="{{ .Site.Title }}"
+        src="/images/danpalmer.jpg"
+        width="32"
+        height="32"
+      />
     </a>
   </div>
   <div class="dib w-75 v-mid tr">
-    <a href="/" class="link dim f6 f5-l dib mr3 mr4-l">
+    <a href="/" class="link dim f6 f5-l dib mr3 mr4-l{{ if $isBlog }} active{{ end }}"{{ if $isBlog }} aria-current="page"{{ end }}>
       Blog
     </a>
-    <a href="/projects" class="link dim f6 f5-l dib mr3 mr4-l">
+    <a href="/projects" class="link dim f6 f5-l dib mr3 mr4-l{{ if $isProjects }} active{{ end }}"{{ if $isProjects }} aria-current="page"{{ end }}>
       Projects
     </a>
-    <a href="/cv" class="link dim f6 f5-l dib">
+    <a href="/cv" class="link dim f6 f5-l dib{{ if $isCV }} active{{ end }}"{{ if $isCV }} aria-current="page"{{ end }}>
       Resumé
     </a>
   </div>

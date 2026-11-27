@@ -1,16 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ .Site.Language.Locale }}">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+      content="width=device-width, initial-scale=1"
     />
     <meta name="color-scheme" content="light dark" />
+    {{- $description := "Personal site and blog" -}}
+    {{- if .Description -}}
+      {{- $description = .Description -}}
+    {{- else if .Params.summary -}}
+      {{- $description = .Params.summary -}}
+    {{- else if and .IsPage .Summary -}}
+      {{- $description = .Summary | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 160 -}}
+    {{- end -}}
     <meta
       name="description"
-      content="Personal site and blog"
+      content="{{ $description }}"
     />
     <meta
       name="keywords"
@@ -31,6 +38,12 @@
       {{ end }}
     </title>
 
+    <link rel="canonical" href="{{ .Permalink }}" />
+    <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} &ndash; {{ .Site.Title }}{{ end }}" />
+    <meta property="og:description" content="{{ $description }}" />
+    <meta property="og:url" content="{{ .Permalink }}" />
+    <meta property="og:type" content="{{ if eq .Type "posts" }}article{{ else }}website{{ end }}" />
+
     <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="{{ .Site.Title }}">
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -45,9 +58,9 @@
   <body class="{{ block "body_classes" . }}{{ end }}">
     <div>
       {{- partial "header.html" . -}}
-      <div class="page pa3 pa5-l">
+      <main class="page pa3 pa5-l">
         {{- block "main" . }}{{- end }}
-      </div>
+      </main>
       {{- partial "footer.html" . -}}
     </div>
   </body>
