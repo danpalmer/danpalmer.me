@@ -7,7 +7,7 @@
     <div class="fl w-100 w-70-l">
       {{ range .Pages }}
         <div class="pb5">
-          <a href={{ .Permalink }} class="link black no-underline">
+          <a href="{{ .RelPermalink }}" class="link black no-underline">
             <h3 class="mb1">
               {{ .Title }}
               <br />

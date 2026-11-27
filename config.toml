@@ -4,7 +4,7 @@ title = 'Dan Palmer'
 timeZone = 'Europe/London'
 enableRobotsTXT = true
 enableGitInfo = true
-disableKinds = ["taxonomy", "term", "section"]
+disableKinds = ["taxonomy", "term"]
 
 [permalinks]
   posts = '/:slugorcontentbasename'
