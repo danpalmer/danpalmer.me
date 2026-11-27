@@ -7,84 +7,87 @@ $san-francisco: "San Francisco", "helvetica neue", helvetica, sans-serif;
 $regular: $global-font-family;
 
 @mixin theme($text-color, $bg-color, $typeface) {
-  color: $text-color;
-  background-color: $bg-color;
-  font-family: $typeface;
+  --theme-fg: #{$text-color};
+  --theme-bg: #{$bg-color};
+  --theme-font: #{$typeface};
+  --theme-nav-active: #{lighten($text-color, 5%)};
+  --theme-colophon: #{transparentize($text-color, 0.7)};
+  --theme-hr-border: #{transparentize($text-color, 0.9)};
+  --theme-table-bg: #{mix($near-white, $bg-color, 10%)};
+  --theme-table-border: #{mix($near-black, $text-color, 10%)};
+  --theme-code-bg: #{transparentize($text-color, 0.8)};
+}
+
+[class*="theme-"] {
+  color: var(--theme-fg);
+  background-color: var(--theme-bg);
+  font-family: var(--theme-font);
 
   h1,
   h2,
   h3,
   h4,
-  h5 {
-    color: $text-color;
-  }
-
+  h5,
   b,
-  strong {
-    color: $text-color;
+  strong,
+  p,
+  ul,
+  ol,
+  time {
+    color: var(--theme-fg);
   }
 
   nav {
     font-family: $global-font-family;
 
     a {
-      color: $text-color;
+      color: var(--theme-fg);
 
       &.active {
-        color: lighten($text-color, 5%);
+        color: var(--theme-nav-active);
       }
     }
   }
 
-  p {
-    color: $text-color;
-
-    a {
-      color: $text-color;
-      font-weight: bold;
-      text-decoration: underline;
-    }
+  p a {
+    color: var(--theme-fg);
+    font-weight: bold;
+    text-decoration: underline;
   }
 
   a.post-colophon-link,
   a.post-colophon-link:visited {
-    color: transparentize($text-color, 0.7) !important;
+    color: var(--theme-colophon) !important;
   }
 
   hr {
-    border-color: transparentize($text-color, 0.9) !important;
+    border-color: var(--theme-hr-border) !important;
     width: 90%;
   }
 
-  ul,
-  ol {
-    color: $text-color;
-  }
-
   time {
-    color: $text-color;
     font-weight: bold;
   }
 
   .markdown-content blockquote {
-    border-color: $text-color !important;
+    border-color: var(--theme-fg) !important;
   }
 
   .markdown-content table:not(.highlight) {
-    background-color: mix($near-white, $bg-color, 10%);
+    background-color: var(--theme-table-bg);
 
     tr {
-      border-color: mix($near-black, $text-color, 10%);
+      border-color: var(--theme-table-border);
     }
   }
 
   .markdown-content :not(pre) > code {
-    background-color: transparentize($text-color, 0.8) !important;
-    color: $text-color !important;
+    background-color: var(--theme-code-bg) !important;
+    color: var(--theme-fg) !important;
   }
 
   .markdown-content a.footnote-backref {
-    color: $text-color;
+    color: var(--theme-fg);
     font-weight: bold;
   }
 

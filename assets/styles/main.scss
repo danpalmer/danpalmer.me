@@ -104,8 +104,21 @@ h5 .header-link {
 // a custom theme deliberately retain their authored colours.
 @media (prefers-color-scheme: dark) {
   body:not([class*="theme-"]) {
-    background-color: #121212;
-    color: #e8e8e8;
+    --bg: #121212;
+    --fg: #e8e8e8;
+    --heading: #f5f5f5;
+    --text: #d6d6d6;
+    --muted: #a8a8a8;
+    --subtle: #c2c2c2;
+    --border: rgba(255, 255, 255, 0.2);
+    --surface: #1e1e1e;
+    --table-border: rgba(255, 255, 255, 0.12);
+    --code-bg: #2b2b2b;
+    --chroma-fg: #f0f0f0;
+    --hover-bg: #242424;
+
+    background-color: var(--bg);
+    color: var(--fg);
 
     h1,
     h2,
@@ -116,7 +129,7 @@ h5 .header-link {
     strong,
     .black,
     .near-black {
-      color: #f5f5f5;
+      color: var(--heading);
     }
 
     nav a,
@@ -124,7 +137,7 @@ h5 .header-link {
     ul,
     ol,
     .dark-gray {
-      color: #d6d6d6;
+      color: var(--text);
     }
 
     time,
@@ -132,41 +145,41 @@ h5 .header-link {
     .gray,
     a.post-colophon-link,
     a.post-colophon-link:visited {
-      color: #a8a8a8;
+      color: var(--muted);
     }
 
     .silver,
     .moon-gray {
-      color: #c2c2c2;
+      color: var(--subtle);
     }
 
     hr,
     .content blockquote {
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: var(--border);
     }
 
     .content {
       table {
-        background-color: #1e1e1e;
+        background-color: var(--surface);
 
         tr {
-          border-color: rgba(255, 255, 255, 0.12);
+          border-color: var(--table-border);
         }
       }
 
       :not(pre) > code {
-        background-color: #2b2b2b;
-        color: #f5f5f5;
+        background-color: var(--code-bg);
+        color: var(--heading);
       }
 
       .chroma {
-        background-color: #1e1e1e;
-        color: #f0f0f0;
+        background-color: var(--surface);
+        color: var(--chroma-fg);
       }
     }
 
     .hover-bg-light-gray:hover {
-      background-color: #242424;
+      background-color: var(--hover-bg);
     }
 
     // The syntax stylesheet is generated separately, so provide its dark
