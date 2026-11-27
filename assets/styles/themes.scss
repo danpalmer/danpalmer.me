@@ -78,7 +78,7 @@ $regular: $global-font-family;
     }
   }
 
-  .markdown-content p > code {
+  .markdown-content :not(pre) > code {
     background-color: transparentize($text-color, 0.8) !important;
     color: $text-color !important;
   }

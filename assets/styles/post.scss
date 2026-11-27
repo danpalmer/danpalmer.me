@@ -78,7 +78,7 @@ a.post-colophon-link:visited {
     }
   }
 
-  p > code {
+  :not(pre) > code {
     // Light
     @extend .lh-copy;
     @extend .bg-light-gray;
