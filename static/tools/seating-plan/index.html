@@ -11,7 +11,15 @@
   <script type="importmap">
     {
       "imports": {
-        "@material/web/": "https://esm.run/@material/web@2.5.0/"
+        "@material/web/": "https://cdn.jsdelivr.net/npm/@material/web@2.5.0/",
+        "tslib": "https://cdn.jsdelivr.net/npm/tslib@2.8.1/tslib.es6.mjs",
+        "lit": "https://cdn.jsdelivr.net/npm/lit@3.3.3/index.js",
+        "lit/": "https://cdn.jsdelivr.net/npm/lit@3.3.3/",
+        "@lit/reactive-element": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.0/reactive-element.js",
+        "@lit/reactive-element/": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.0/",
+        "lit-html": "https://cdn.jsdelivr.net/npm/lit-html@3.3.0/lit-html.js",
+        "lit-html/": "https://cdn.jsdelivr.net/npm/lit-html@3.3.0/",
+        "lit-element/": "https://cdn.jsdelivr.net/npm/lit-element@4.2.0/"
       }
     }
   </script>
@@ -19,77 +27,80 @@
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Seating plans">
-      <div class="sidebar-brand">
-        <md-icon class="brand-icon">table_restaurant</md-icon>
-        <span class="brand-title md-typescale-title-medium">Seating Plans</span>
-      </div>
-      <div class="sidebar-action">
-        <md-fab id="newPlanBtn" variant="primary" label="New plan">
-          <md-icon slot="icon">add</md-icon>
-        </md-fab>
-      </div>
-      <md-list class="plan-list" id="planList" aria-label="Saved seating plans"></md-list>
-    </aside>
-
-    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
-
-    <div class="workspace">
-      <header class="topbar" id="topbar">
-        <div class="topbar-left">
-          <md-icon-button id="mobileMenuBtn" class="mobile-only" aria-label="Toggle plans sidebar">
-            <md-icon>menu</md-icon>
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <md-icon-button id="drawerToggleBtn" aria-label="Toggle navigation drawer">
+          <md-icon>menu</md-icon>
+        </md-icon-button>
+        <div class="app-brand">
+          <md-icon class="brand-icon">table_restaurant</md-icon>
+          <span class="brand-name md-typescale-title-medium">Seating Planner</span>
+        </div>
+        <span id="titleSep" class="title-sep" hidden>/</span>
+        <div class="plan-title-wrap">
+          <h1 id="activePlanTitle" class="plan-title md-typescale-title-medium" hidden></h1>
+          <md-icon-button id="renameActiveBtn" title="Rename plan" aria-label="Rename plan" hidden>
+            <md-icon>edit</md-icon>
           </md-icon-button>
-          <div class="plan-title-wrap">
-            <h1 id="activePlanTitle" class="plan-title md-typescale-title-large">Seating Plans</h1>
-            <md-icon-button id="renameActiveBtn" title="Rename plan" aria-label="Rename plan" hidden>
-              <md-icon>edit</md-icon>
-            </md-icon-button>
-          </div>
         </div>
-        <div class="topbar-center">
-          <md-tabs id="tabsBar" aria-label="Workspace tabs" hidden>
-            <md-primary-tab id="tabEdit" inline-icon active>
-              <md-icon slot="icon">tune</md-icon>
-              Edit
-            </md-primary-tab>
-            <md-primary-tab id="tabPlan" inline-icon>
-              <md-icon slot="icon">event_seat</md-icon>
-              Plan
-            </md-primary-tab>
-          </md-tabs>
+      </div>
+      <div class="topbar-center">
+        <md-tabs id="tabsBar" aria-label="Workspace tabs" hidden>
+          <md-primary-tab id="tabEdit" inline-icon active>
+            <md-icon slot="icon">tune</md-icon>
+            Edit
+          </md-primary-tab>
+          <md-primary-tab id="tabPlan" inline-icon>
+            <md-icon slot="icon">event_seat</md-icon>
+            Plan
+          </md-primary-tab>
+        </md-tabs>
+      </div>
+      <div class="topbar-right">
+        <md-filled-button id="runPlanBtn" hidden>
+          <md-icon slot="icon" id="runPlanIcon">auto_awesome</md-icon>
+          <md-circular-progress slot="icon" id="runPlanSpinner" indeterminate class="btn-md-spinner" hidden></md-circular-progress>
+          <span id="runPlanLabel">Make plan</span>
+        </md-filled-button>
+      </div>
+    </header>
+    <md-divider></md-divider>
+
+    <div class="app-body">
+      <md-navigation-drawer id="navDrawer" pivot="start" opened aria-label="Seating plans">
+        <div class="drawer-action">
+          <md-outlined-button id="newPlanBtn" class="new-plan-btn">
+            <md-icon slot="icon">add</md-icon>
+            New plan
+          </md-outlined-button>
         </div>
-        <div class="topbar-right">
-          <md-filled-button id="runPlanBtn" hidden>
-            <md-icon slot="icon" id="runPlanIcon">auto_awesome</md-icon>
-            <md-circular-progress slot="icon" id="runPlanSpinner" indeterminate class="btn-md-spinner" hidden></md-circular-progress>
-            <span id="runPlanLabel">Make plan</span>
-          </md-filled-button>
-        </div>
-      </header>
+        <md-divider></md-divider>
+        <md-list class="plan-list" id="planList" aria-label="Saved seating plans"></md-list>
+      </md-navigation-drawer>
 
       <main class="main-content" id="mainContent">
         <div id="emptyState" class="empty-workspace" hidden>
-          <div class="empty-card">
+          <md-elevated-card class="empty-card">
             <md-icon class="empty-icon">table_restaurant</md-icon>
             <h2 class="md-typescale-headline-small">Create a seating plan</h2>
-            <p class="md-typescale-body-medium">Configure tables, add guests and preferences, and let the solver arrange everyone cleanly.</p>
+            <p class="md-typescale-body-medium muted">Configure tables, add guests and preferences, and let the solver arrange everyone cleanly.</p>
             <md-filled-button id="emptyNewBtn">
               <md-icon slot="icon">add</md-icon>
               New plan
             </md-filled-button>
-          </div>
+          </md-elevated-card>
         </div>
 
         <section id="editView" class="tab-panel edit-view" hidden></section>
         <section id="planView" class="tab-panel plan-view" hidden>
           <div class="plan-canvas" id="planCanvas"></div>
           <aside class="history-rail" aria-label="Plan history">
-            <div class="history-header">
-              <h2 class="md-typescale-title-medium">History</h2>
-              <span class="muted md-typescale-body-small" id="historyCount"></span>
-            </div>
-            <div class="history-list" id="historyList"></div>
+            <md-item>
+              <div slot="headline" class="md-typescale-title-small">History</div>
+              <div slot="trailing-supporting-text" id="historyCount"></div>
+            </md-item>
+            <md-divider></md-divider>
+            <md-list class="history-list" id="historyList"></md-list>
           </aside>
         </section>
       </main>

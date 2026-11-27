@@ -1,4 +1,28 @@
-import "@material/web/all.js";
+import "@material/web/button/filled-button.js";
+import "@material/web/button/filled-tonal-button.js";
+import "@material/web/button/outlined-button.js";
+import "@material/web/button/text-button.js";
+import "@material/web/chips/assist-chip.js";
+import "@material/web/chips/chip-set.js";
+import "@material/web/dialog/dialog.js";
+import "@material/web/divider/divider.js";
+import "@material/web/icon/icon.js";
+import "@material/web/iconbutton/icon-button.js";
+import "@material/web/list/list.js";
+import "@material/web/list/list-item.js";
+import "@material/web/progress/circular-progress.js";
+import "@material/web/select/outlined-select.js";
+import "@material/web/select/select-option.js";
+import "@material/web/tabs/primary-tab.js";
+import "@material/web/tabs/tabs.js";
+import "@material/web/textfield/outlined-text-field.js";
+import "@material/web/labs/card/elevated-card.js";
+import "@material/web/labs/card/filled-card.js";
+import "@material/web/labs/card/outlined-card.js";
+import "@material/web/labs/item/item.js";
+import "@material/web/labs/navigationdrawer/navigation-drawer.js";
+import "@material/web/labs/segmentedbutton/outlined-segmented-button.js";
+import "@material/web/labs/segmentedbuttonset/outlined-segmented-button-set.js";
 import { styles as typescaleStyles } from "@material/web/typography/md-typescale-styles.js";
 import { createStore, makeId } from "./store.js";
 import { renderSnapshotView } from "./visualizer.js";
@@ -34,20 +58,20 @@ const TABLE_SHAPES = [
   {
     value: "circle",
     name: "Circle",
-    hint: "Seats wrap around in a ring",
-    svg: `<svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><circle cx="17" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="2.5" r="1.8" fill="currentColor"/><circle cx="28.5" cy="14" r="1.8" fill="currentColor"/><circle cx="17" cy="25.5" r="1.8" fill="currentColor"/><circle cx="5.5" cy="14" r="1.8" fill="currentColor"/></svg>`,
+    icon: "panorama_fish_eye",
+    hint: "Seats wrap around in a continuous ring.",
   },
   {
     value: "bench",
     name: "Bench",
-    hint: "Two facing sides; left/right only",
-    svg: `<svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><rect x="4" y="9" width="26" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="4.5" r="1.8" fill="currentColor"/><circle cx="17" cy="4.5" r="1.8" fill="currentColor"/><circle cx="25" cy="4.5" r="1.8" fill="currentColor"/><circle cx="9" cy="23.5" r="1.8" fill="currentColor"/><circle cx="17" cy="23.5" r="1.8" fill="currentColor"/><circle cx="25" cy="23.5" r="1.8" fill="currentColor"/></svg>`,
+    icon: "table_rows",
+    hint: "Two facing sides; 'next to' means immediate left or right on the same side.",
   },
   {
     value: "square",
     name: "Square",
-    hint: "4 sides wrapping clockwise",
-    svg: `<svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><rect x="9" y="6" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="2.5" r="1.8" fill="currentColor"/><circle cx="29" cy="14" r="1.8" fill="currentColor"/><circle cx="17" cy="25.5" r="1.8" fill="currentColor"/><circle cx="5" cy="14" r="1.8" fill="currentColor"/></svg>`,
+    icon: "crop_square",
+    hint: "Four sides wrapping clockwise around the table.",
   },
 ];
 
@@ -60,12 +84,12 @@ let isPlanning = false;
 let worker = null;
 
 const els = {
-  sidebar: document.querySelector(".sidebar"),
-  sidebarBackdrop: document.getElementById("sidebarBackdrop"),
-  mobileMenuBtn: document.getElementById("mobileMenuBtn"),
+  navDrawer: document.getElementById("navDrawer"),
+  drawerToggleBtn: document.getElementById("drawerToggleBtn"),
   newPlanBtn: document.getElementById("newPlanBtn"),
   emptyNewBtn: document.getElementById("emptyNewBtn"),
   planList: document.getElementById("planList"),
+  titleSep: document.getElementById("titleSep"),
   activePlanTitle: document.getElementById("activePlanTitle"),
   renameActiveBtn: document.getElementById("renameActiveBtn"),
   tabsBar: document.getElementById("tabsBar"),
@@ -90,12 +114,18 @@ const els = {
   dialogConfirmBtn: document.getElementById("dialogConfirmBtn"),
 };
 
+if (window.innerWidth <= 860) {
+  els.navDrawer.opened = false;
+}
+
 // -------------------- Material Web Helpers --------------------
 
-function createMdSelect({ label, ariaLabel, value, options, onChange, dataAttrs = {} }) {
+function createMdSelect({ label, ariaLabel, value, options, onChange, dataAttrs = {}, slot = "", className = "" }) {
   const select = document.createElement("md-outlined-select");
   if (label) select.label = label;
   if (ariaLabel) select.setAttribute("aria-label", ariaLabel);
+  if (slot) select.slot = slot;
+  if (className) select.className = className;
   for (const [k, v] of Object.entries(dataAttrs)) {
     select.dataset[k] = v;
   }
@@ -219,6 +249,12 @@ els.dialog.addEventListener("closed", () => {
   }
 });
 
+function closeDrawerIfMobile() {
+  if (window.innerWidth <= 860) {
+    els.navDrawer.opened = false;
+  }
+}
+
 async function promptNewPlan() {
   const name = await openDialog({
     title: "New seating plan",
@@ -231,7 +267,7 @@ async function promptNewPlan() {
   activeTab = "edit";
   selectedHistoryId = null;
   colorColumnId = "";
-  closeMobileSidebar();
+  closeDrawerIfMobile();
   renderAll();
 }
 
@@ -268,18 +304,9 @@ async function promptDeletePlan(planId) {
   renderAll();
 }
 
-// -------------------- Mobile Sidebar --------------------
-
-function closeMobileSidebar() {
-  els.sidebar.classList.remove("open");
-  els.sidebarBackdrop.hidden = true;
-}
-
-els.mobileMenuBtn.addEventListener("click", () => {
-  const open = els.sidebar.classList.toggle("open");
-  els.sidebarBackdrop.hidden = !open;
+els.drawerToggleBtn.addEventListener("click", () => {
+  els.navDrawer.opened = !els.navDrawer.opened;
 });
-els.sidebarBackdrop.addEventListener("click", closeMobileSidebar);
 
 // -------------------- Topbar & Sidebar Rendering --------------------
 
@@ -289,13 +316,16 @@ function renderSidebar() {
 
   if (plans.length === 0) {
     const empty = document.createElement("div");
-    empty.className = "sidebar-empty md-typescale-body-small";
+    empty.className = "sidebar-empty muted md-typescale-body-small";
     empty.textContent = "No seating plans yet.";
     els.planList.appendChild(empty);
     return;
   }
 
-  for (const plan of plans) {
+  plans.forEach((plan, idx) => {
+    if (idx > 0) {
+      els.planList.appendChild(document.createElement("md-divider"));
+    }
     const item = document.createElement("md-list-item");
     item.type = "button";
     item.className = `plan-nav-item${plan.id === activePlanId ? " active" : ""}`;
@@ -343,24 +373,28 @@ function renderSidebar() {
       store.setActivePlan(plan.id);
       selectedHistoryId = plan.history[0]?.id ?? null;
       colorColumnId = "";
-      closeMobileSidebar();
+      closeDrawerIfMobile();
       renderAll();
     });
 
     els.planList.appendChild(item);
-  }
+  });
 }
 
 function renderTopbar() {
   const plan = store.getActivePlan();
   if (!plan) {
-    els.activePlanTitle.textContent = "Seating Plans";
+    els.titleSep.hidden = true;
+    els.activePlanTitle.hidden = true;
+    els.activePlanTitle.textContent = "";
     els.renameActiveBtn.hidden = true;
     els.tabsBar.hidden = true;
     els.runPlanBtn.hidden = true;
     return;
   }
 
+  els.titleSep.hidden = false;
+  els.activePlanTitle.hidden = false;
   els.activePlanTitle.textContent = plan.name;
   els.renameActiveBtn.hidden = false;
   els.tabsBar.hidden = false;
@@ -391,8 +425,8 @@ function renderEditView() {
   els.editView.innerHTML = "";
 
   // Section 1: Basic Configuration
-  const sec1 = document.createElement("section");
-  sec1.className = "card";
+  const sec1 = document.createElement("md-elevated-card");
+  sec1.className = "section-card";
   sec1.innerHTML = `
     <div class="section-head">
       <div>
@@ -404,47 +438,46 @@ function renderEditView() {
   const configGrid = document.createElement("div");
   configGrid.className = "config-grid";
 
-  const shapeWrap = document.createElement("div");
-  shapeWrap.innerHTML = `<span class="field-label md-typescale-label-large">Table shape</span>`;
-  const shapeOptions = document.createElement("div");
-  shapeOptions.className = "shape-options";
+  const shapeField = document.createElement("div");
+  shapeField.className = "shape-field";
+
+  const shapeLabel = document.createElement("span");
+  shapeLabel.className = "md-typescale-label-large muted";
+  shapeLabel.textContent = "Table shape";
+
+  const segSet = document.createElement("md-outlined-segmented-button-set");
+  segSet.setAttribute("aria-label", "Table shape");
+
+  const shapeCaption = document.createElement("p");
+  shapeCaption.className = "shape-caption md-typescale-body-small";
+
+  const updateShapeCaption = (shapeVal) => {
+    const found = TABLE_SHAPES.find((s) => s.value === shapeVal);
+    shapeCaption.textContent = found ? found.hint : "";
+  };
 
   for (const shape of TABLE_SHAPES) {
-    const label = document.createElement("label");
+    const btn = document.createElement("md-outlined-segmented-button");
+    btn.dataset.shape = shape.value;
+    btn.label = shape.name;
+    btn.hasIcon = true;
     const isSelected = plan.config.tableShape === shape.value;
-    label.className = `shape-card${isSelected ? " selected" : ""}`;
-    label.innerHTML = `
-      <md-ripple></md-ripple>
-      ${shape.svg}
-      <div class="shape-radio-row">
-        <md-radio name="tableShape" value="${shape.value}" ${isSelected ? "checked" : ""}></md-radio>
-        <span class="shape-name md-typescale-label-large">${shape.name}</span>
-      </div>
-      <span class="shape-hint">${shape.hint}</span>
-    `;
-
-    const radio = label.querySelector("md-radio");
-    const selectShape = () => {
-      plan.config.tableShape = shape.value;
-      store.scheduleSave(plan.id);
-      shapeOptions.querySelectorAll(".shape-card").forEach((cardEl) => {
-        const r = cardEl.querySelector("md-radio");
-        const active = r.value === shape.value;
-        r.checked = active;
-        cardEl.classList.toggle("selected", active);
-      });
-    };
-
-    radio.addEventListener("change", () => {
-      if (radio.checked) selectShape();
-    });
-    label.addEventListener("click", (e) => {
-      if (e.target !== radio) selectShape();
-    });
-
-    shapeOptions.appendChild(label);
+    btn.selected = isSelected;
+    if (isSelected) btn.setAttribute("selected", "");
+    btn.innerHTML = `<md-icon slot="icon">${shape.icon}</md-icon>`;
+    segSet.appendChild(btn);
   }
-  shapeWrap.appendChild(shapeOptions);
+
+  updateShapeCaption(plan.config.tableShape);
+  segSet.addEventListener("segmented-button-set-selection", (e) => {
+    const nextShape = e.detail?.button?.dataset?.shape;
+    if (!nextShape) return;
+    plan.config.tableShape = nextShape;
+    updateShapeCaption(nextShape);
+    store.scheduleSave(plan.id);
+  });
+
+  shapeField.append(shapeLabel, segSet, shapeCaption);
 
   const sizeWrap = document.createElement("div");
   sizeWrap.className = "size-inputs";
@@ -480,12 +513,12 @@ function renderEditView() {
   });
 
   sizeWrap.append(minInput, maxInput);
-  configGrid.append(shapeWrap, sizeWrap);
+  configGrid.append(shapeField, sizeWrap);
   sec1.appendChild(configGrid);
 
   // Section 2: People Spreadsheet
-  const sec2 = document.createElement("section");
-  sec2.className = "card";
+  const sec2 = document.createElement("md-elevated-card");
+  sec2.className = "section-card";
   const sec2Head = document.createElement("div");
   sec2Head.className = "section-head";
   sec2Head.innerHTML = `
@@ -497,10 +530,10 @@ function renderEditView() {
   const sec2Actions = document.createElement("div");
   sec2Actions.className = "section-actions";
 
-  const sheetContainer = document.createElement("div");
+  const sheetContainer = document.createElement("md-outlined-card");
   sheetContainer.className = "sheet-wrap";
 
-  const behaviourContainer = document.createElement("div");
+  const behaviourContainer = document.createElement("md-list");
   behaviourContainer.className = "behaviour-list";
 
   const overridesContainer = document.createElement("div");
@@ -542,8 +575,8 @@ function renderEditView() {
   sec2.append(sec2Head, sheetContainer);
 
   // Section 3: Column Behaviour
-  const sec3 = document.createElement("section");
-  sec3.className = "card";
+  const sec3 = document.createElement("md-elevated-card");
+  sec3.className = "section-card";
   sec3.innerHTML = `
     <div class="section-head">
       <div>
@@ -555,8 +588,8 @@ function renderEditView() {
   sec3.appendChild(behaviourContainer);
 
   // Section 4: Overrides
-  const sec4 = document.createElement("section");
-  sec4.className = "card";
+  const sec4 = document.createElement("md-elevated-card");
+  sec4.className = "section-card";
   const sec4Head = document.createElement("div");
   sec4Head.className = "section-head";
   sec4Head.innerHTML = `
@@ -632,7 +665,10 @@ function renderPeopleTable(plan, sheetContainer, behaviourContainer, overridesCo
     delColBtn.className = "danger-icon";
     delColBtn.dataset.colDel = col.id;
     delColBtn.title = "Remove column";
-    delColBtn.setAttribute("aria-label", `Remove column ${col.name.trim() || "Untitled column"}`);
+    delColBtn.setAttribute(
+      "aria-label",
+      `Remove column ${col.name.trim() || "Untitled column"}`
+    );
     delColBtn.innerHTML = `<md-icon>close</md-icon>`;
     delColBtn.addEventListener("click", () => {
       plan.columns = plan.columns.filter((c) => c.id !== col.id);
@@ -661,6 +697,7 @@ function renderPeopleTable(plan, sheetContainer, behaviourContainer, overridesCo
     emptyTr.className = "sheet-empty-row";
     const td = document.createElement("td");
     td.colSpan = 3 + plan.columns.length;
+    td.className = "muted md-typescale-body-medium";
     td.textContent = 'No guests yet. Click "Add person" to start building your guest list.';
     emptyTr.appendChild(td);
     tbody.appendChild(emptyTr);
@@ -674,7 +711,6 @@ function renderPeopleTable(plan, sheetContainer, behaviourContainer, overridesCo
       tdNum.textContent = String(rowIdx + 1);
       tr.appendChild(tdNum);
 
-      // Name cell
       const tdName = document.createElement("td");
       const nameInput = document.createElement("input");
       nameInput.type = "text";
@@ -693,7 +729,6 @@ function renderPeopleTable(plan, sheetContainer, behaviourContainer, overridesCo
       tdName.appendChild(nameInput);
       tr.appendChild(tdName);
 
-      // Custom column cells
       for (const col of plan.columns) {
         const td = document.createElement("td");
         if (col.behaviour === "partner") {
@@ -806,21 +841,26 @@ function renderBehavioursList(plan, container, sheetContainer, overridesContaine
     return;
   }
 
-  for (const col of plan.columns) {
-    const row = document.createElement("div");
-    row.className = "behaviour-row";
+  plan.columns.forEach((col, idx) => {
+    if (idx > 0) {
+      container.appendChild(document.createElement("md-divider"));
+    }
 
+    const item = document.createElement("md-item");
     const displayName = col.name.trim() || "Untitled column";
-    const nameEl = document.createElement("div");
-    nameEl.className = "behaviour-col-name md-typescale-title-small";
-    nameEl.dataset.colLabel = col.id;
-    nameEl.textContent = displayName;
 
-    const descEl = document.createElement("div");
-    descEl.className = "behaviour-desc md-typescale-body-medium";
-    descEl.textContent = BEHAVIOUR_DESCRIPTIONS[col.behaviour] || "";
+    const headline = document.createElement("div");
+    headline.slot = "headline";
+    headline.dataset.colLabel = col.id;
+    headline.textContent = displayName;
+
+    const desc = document.createElement("div");
+    desc.slot = "supporting-text";
+    desc.textContent = BEHAVIOUR_DESCRIPTIONS[col.behaviour] || "";
 
     const select = createMdSelect({
+      slot: "end",
+      className: "behaviour-select",
       label: "Behaviour",
       ariaLabel: `Behaviour for ${displayName}`,
       value: col.behaviour,
@@ -833,7 +873,7 @@ function renderBehavioursList(plan, container, sheetContainer, overridesContaine
       ],
       onChange: (nextVal) => {
         col.behaviour = nextVal;
-        descEl.textContent = BEHAVIOUR_DESCRIPTIONS[col.behaviour] || "";
+        desc.textContent = BEHAVIOUR_DESCRIPTIONS[col.behaviour] || "";
         store.scheduleSave(plan.id);
         const sc = sheetContainer || els.editView.querySelector(".sheet-wrap");
         const oc = overridesContainer || els.editView.querySelector(".overrides-list");
@@ -841,9 +881,9 @@ function renderBehavioursList(plan, container, sheetContainer, overridesContaine
       },
     });
 
-    row.append(nameEl, select, descEl);
-    container.appendChild(row);
-  }
+    item.append(headline, desc, select);
+    container.appendChild(item);
+  });
 }
 
 function renderOverridesList(plan, container) {
@@ -953,78 +993,74 @@ function renderPlanView() {
     const emptyCanvas = document.createElement("div");
     emptyCanvas.className = "empty-workspace";
     emptyCanvas.innerHTML = `
-      <div class="empty-card">
+      <md-elevated-card class="empty-card">
         <md-icon class="empty-icon">event_seat</md-icon>
         <h2 class="md-typescale-headline-small">No seating plan yet</h2>
-        <p class="md-typescale-body-medium">Configure your event in the Edit tab, then click <strong>Make plan</strong> to generate a seating arrangement.</p>
-      </div>
+        <p class="md-typescale-body-medium muted">Configure your event in the Edit tab, then click <strong>Make plan</strong> to generate a seating arrangement.</p>
+      </md-elevated-card>
     `;
     els.planCanvas.appendChild(emptyCanvas);
     return;
   }
 
-  for (const entry of plan.history) {
-    const btn = document.createElement("button");
-    btn.type = "button";
+  plan.history.forEach((entry, idx) => {
+    if (idx > 0) {
+      els.historyList.appendChild(document.createElement("md-divider"));
+    }
+    const item = document.createElement("md-list-item");
+    item.type = "button";
     const isErr = entry.status === "error";
-    btn.className = `history-item${isErr ? " is-error" : ""}${entry.id === selectedHistoryId ? " active" : ""}`;
-
-    const ripple = document.createElement("md-ripple");
+    item.className = `history-item${isErr ? " is-error" : ""}${entry.id === selectedHistoryId ? " active" : ""}`;
 
     const icon = document.createElement("md-icon");
+    icon.slot = "start";
     icon.className = `history-status-icon ${isErr ? "err" : "ok"}`;
     icon.textContent = isErr ? "error" : "check_circle";
 
-    const body = document.createElement("div");
-    body.className = "history-item-body";
-
-    const title = document.createElement("div");
-    title.className = "history-item-title";
+    const headline = document.createElement("div");
+    headline.slot = "headline";
     if (isErr) {
-      title.textContent = "Planning failed";
+      headline.textContent = "Planning failed";
     } else {
       const tCount = entry.snapshot.tables.length;
       const gCount = Object.keys(entry.snapshot.peopleById).length;
-      title.textContent = `${tCount} table${tCount === 1 ? "" : "s"} · ${gCount} guest${gCount === 1 ? "" : "s"}`;
+      headline.textContent = `${tCount} table${tCount === 1 ? "" : "s"} · ${gCount} guest${gCount === 1 ? "" : "s"}`;
     }
 
-    const time = document.createElement("div");
-    time.className = "history-item-time";
-    time.textContent = `${formatTimestamp(entry.createdAt)} · ${entry.durationMs} ms`;
+    const supporting = document.createElement("div");
+    supporting.slot = "supporting-text";
+    supporting.textContent = isErr && entry.errorMessage
+      ? entry.errorMessage
+      : `${formatTimestamp(entry.createdAt)} · ${entry.durationMs} ms`;
 
-    body.append(title, time);
-
-    if (isErr && entry.errorMessage) {
-      const errPreview = document.createElement("div");
-      errPreview.className = "history-item-err";
-      errPreview.textContent = entry.errorMessage;
-      body.appendChild(errPreview);
-    }
-
-    btn.append(ripple, icon, body);
-    btn.addEventListener("click", () => {
+    item.append(icon, headline, supporting);
+    item.addEventListener("click", () => {
       selectedHistoryId = entry.id;
       renderPlanView();
     });
-    els.historyList.appendChild(btn);
-  }
+    els.historyList.appendChild(item);
+  });
 
   const selected = plan.history.find((h) => h.id === selectedHistoryId);
   if (!selected) return;
 
   if (selected.status === "error") {
-    const errCard = document.createElement("div");
+    const errCard = document.createElement("md-filled-card");
     errCard.className = "plan-error-card";
     errCard.setAttribute("role", "alert");
-    errCard.innerHTML = `
-      <md-icon>error</md-icon>
-      <div>
-        <h3 class="md-typescale-title-medium">Unable to generate seating plan</h3>
-        <p class="md-typescale-body-medium"></p>
-      </div>
-    `;
-    errCard.querySelector("p").textContent =
+    const errItem = document.createElement("md-item");
+    const errIcon = document.createElement("md-icon");
+    errIcon.slot = "start";
+    errIcon.textContent = "error";
+    const errTitle = document.createElement("div");
+    errTitle.slot = "headline";
+    errTitle.textContent = "Unable to generate seating plan";
+    const errBody = document.createElement("div");
+    errBody.slot = "supporting-text";
+    errBody.textContent =
       selected.errorMessage || "An unknown solver error occurred.";
+    errItem.append(errIcon, errTitle, errBody);
+    errCard.appendChild(errItem);
     els.planCanvas.appendChild(errCard);
   } else {
     if (

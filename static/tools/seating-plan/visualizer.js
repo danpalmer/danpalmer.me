@@ -1,6 +1,6 @@
 /**
- * Graphical table visualizer (Circle, Bench, Square), colour-by-column legend,
- * guest summary table, and CSV export using Material Web controls.
+ * Graphical table visualizer (Circle, Bench, Square), Material chip legend,
+ * guest summary table, and CSV export using @material/web components.
  */
 
 const MATERIAL_PALETTE = [
@@ -281,19 +281,15 @@ export function exportPlanCsv(planName, snapshot) {
 }
 
 /**
- * Renders the visual tables, legend, and guest summary list into container.
+ * Renders the visual tables, Material chip legend, and guest summary list into container.
  */
 export function renderSnapshotView(container, planName, entry, colorColumnId, onColorChange) {
   container.innerHTML = "";
   const snapshot = entry.snapshot;
   const colorMap = buildColorMap(snapshot, colorColumnId);
 
-  // Toolbar
   const toolbar = document.createElement("div");
   toolbar.className = "plan-toolbar";
-
-  const colorGroup = document.createElement("div");
-  colorGroup.className = "plan-toolbar-group";
 
   const colorSelect = document.createElement("md-outlined-select");
   colorSelect.id = "colorBySelect";
@@ -325,7 +321,6 @@ export function renderSnapshotView(container, planName, entry, colorColumnId, on
     colorSelect.appendChild(opt);
   }
   colorSelect.addEventListener("change", () => onColorChange(colorSelect.value));
-  colorGroup.appendChild(colorSelect);
 
   const actionsGroup = document.createElement("div");
   actionsGroup.className = "plan-toolbar-actions";
@@ -341,7 +336,7 @@ export function renderSnapshotView(container, planName, entry, colorColumnId, on
   printBtn.addEventListener("click", () => window.print());
 
   actionsGroup.append(csvBtn, printBtn);
-  toolbar.append(colorGroup, actionsGroup);
+  toolbar.append(colorSelect, actionsGroup);
   container.appendChild(toolbar);
 
   const printHeader = document.createElement("div");
@@ -349,29 +344,28 @@ export function renderSnapshotView(container, planName, entry, colorColumnId, on
   printHeader.innerHTML = `<h1>${escapeHtml(planName)}</h1><p>${snapshot.tables.length} tables · ${Object.keys(snapshot.peopleById).length} guests</p>`;
   container.appendChild(printHeader);
 
-  // Legend
   if (colorMap.size > 0) {
-    const legend = document.createElement("div");
-    legend.className = "color-legend";
+    const legendSet = document.createElement("md-chip-set");
+    legendSet.setAttribute("aria-label", "Colour legend");
     for (const item of colorMap.values()) {
-      const pill = document.createElement("span");
-      pill.className = "legend-pill";
-      pill.style.backgroundColor = item.bg;
-      pill.style.color = item.fg;
-      pill.style.borderColor = item.border;
-      pill.textContent = item.label;
-      legend.appendChild(pill);
+      const chip = document.createElement("md-assist-chip");
+      chip.label = item.label;
+      const dot = document.createElement("span");
+      dot.slot = "icon";
+      dot.className = "color-dot";
+      dot.style.backgroundColor = item.fg;
+      chip.appendChild(dot);
+      legendSet.appendChild(chip);
     }
-    container.appendChild(legend);
+    container.appendChild(legendSet);
   }
 
-  // Diagrams Grid
   const grid = document.createElement("div");
   grid.className = `tables-grid shape-${snapshot.tableShape}`;
 
   for (const table of snapshot.tables) {
-    const card = document.createElement("section");
-    card.className = "card table-diagram-card";
+    const card = document.createElement("md-elevated-card");
+    card.className = "table-diagram-card";
 
     let diagram;
     if (snapshot.tableShape === "bench") {
@@ -386,9 +380,8 @@ export function renderSnapshotView(container, planName, entry, colorColumnId, on
   }
   container.appendChild(grid);
 
-  // Summary Table
-  const summaryCard = document.createElement("section");
-  summaryCard.className = "card summary-card";
+  const summaryCard = document.createElement("md-elevated-card");
+  summaryCard.className = "summary-card";
 
   const summaryHeader = document.createElement("div");
   summaryHeader.className = "card-header-compact";
