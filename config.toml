@@ -1,5 +1,5 @@
 baseURL = 'https://danpalmer.me/'
-languageCode = 'en-gb'
+locale = 'en-gb'
 title = 'Dan Palmer'
 timeZone = 'Europe/London'
 enableRobotsTXT = true

@@ -3,7 +3,7 @@
 {{ end }}
 {{ define "main" }}
   <div class="pv1">
-    {{ range .Site.Data.projects }}
+    {{ range hugo.Data.projects }}
       {{- partial "project.html" . -}}
     {{ end }}
   </div>
