@@ -4,6 +4,7 @@ title = 'Dan Palmer'
 timeZone = 'Australia/Sydney'
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
+ignoreFiles = ['\.DS_Store$']
 
 [permalinks]
   posts = '/:slugorcontentbasename'
