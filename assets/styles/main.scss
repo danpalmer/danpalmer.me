@@ -129,7 +129,9 @@ h5 .header-link {
 
     time,
     .mid-gray,
-    .gray {
+    .gray,
+    a.post-colophon-link,
+    a.post-colophon-link:visited {
       color: #a8a8a8;
     }
 
