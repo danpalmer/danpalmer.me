@@ -1,6 +1,5 @@
 ---
 date: 2012-05-09
-layout: post
 aliases:
   - /2012/05/the-problem-with-square-and-paypal-here
   - /the-problem-with-square-and-paypal-here

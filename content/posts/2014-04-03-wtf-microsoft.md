@@ -1,6 +1,5 @@
 ---
 date: 2014-04-03
-layout: post
 aliases:
   - /2014/04/wtf-microsoft
   - /wtf-microsoft

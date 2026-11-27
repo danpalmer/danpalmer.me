@@ -1,6 +1,5 @@
 ---
 date: 2015-04-04
-layout: post
 aliases:
   - /2015/04/first-thoughts-react-native
   - /first-thoughts-react-native

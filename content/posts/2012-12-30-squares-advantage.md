@@ -1,6 +1,5 @@
 ---
 date: 2012-12-30
-layout: post
 aliases:
   - /2012/12/squares-advantage
   - /squares-advantage

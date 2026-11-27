@@ -1,6 +1,5 @@
 ---
 date: 2014-01-18
-layout: post
 aliases:
   - /2014/01/you-cant-learn-to-code-in-an-hour
   - /you-cant-learn-to-code-in-an-hour

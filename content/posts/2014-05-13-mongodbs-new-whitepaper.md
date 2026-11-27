@@ -1,6 +1,5 @@
 ---
 date: 2014-05-13
-layout: post
 aliases:
   - /2014/05/mongodbs-new-whitepaper
   - /mongodbs-new-whitepaper

@@ -1,6 +1,5 @@
 ---
 date: 2013-01-12
-layout: post
 aliases:
   - /2013/01/reddit-workflow-for-alfred-20
   - /reddit-workflow-for-alfred-20

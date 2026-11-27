@@ -1,6 +1,5 @@
 ---
 date: 2013-04-16
-layout: post
 aliases:
   - /2013/04/please-dont-buy-an-electric-car
   - /blog/articles/2013-04-16-please-dont-buy-an-electric-car.html

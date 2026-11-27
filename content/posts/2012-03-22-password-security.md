@@ -1,6 +1,5 @@
 ---
 date: 2012-03-22
-layout: post
 aliases:
   - /2012/03/password-security
   - /blog/passwords.html

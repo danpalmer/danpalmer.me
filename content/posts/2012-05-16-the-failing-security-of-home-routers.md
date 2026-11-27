@@ -1,6 +1,5 @@
 ---
 date: 2012-05-16
-layout: post
 aliases:
   - /2012/05/the-failing-security-of-home-routers
   - /the-failing-security-of-home-routers

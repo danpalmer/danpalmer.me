@@ -1,6 +1,5 @@
 ---
 date: 2013-01-06
-layout: post
 aliases:
   - /2013/01/principles-of-computer-graphics
   - /principles-of-computer-graphics

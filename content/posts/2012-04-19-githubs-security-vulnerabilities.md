@@ -1,6 +1,5 @@
 ---
 date: 2012-04-19
-layout: post
 aliases:
   - /2012/04/githubs-security-vulnerabilities
   - /githubs-security-vulnerabilities

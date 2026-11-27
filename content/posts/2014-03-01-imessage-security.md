@@ -1,6 +1,5 @@
 ---
 date: 2014-03-01
-layout: post
 aliases:
   - /2014/03/imessage-security
   - /imessage-security

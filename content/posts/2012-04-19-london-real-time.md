@@ -1,6 +1,5 @@
 ---
 date: 2012-04-19
-layout: post
 aliases:
   - /2012/04/london-real-time
   - /london-real-time

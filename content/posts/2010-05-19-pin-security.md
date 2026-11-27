@@ -1,6 +1,5 @@
 ---
 date: 2010-05-19
-layout: post
 aliases:
   - /2010/05/pin-security
   - /pin-security

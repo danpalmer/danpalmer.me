@@ -1,7 +1,6 @@
 ---
 title: GraphQL Interfaces vs Unions
 date: 2018-10-28
-originally_on_thread: true
 theme: navy-light-red
 featured: true
 ---

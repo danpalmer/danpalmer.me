@@ -1,6 +1,5 @@
 ---
 date: 2013-10-24
-layout: post
 aliases:
   - /2013/10/reasons-children-should-learn-to-code
   - /reasons-children-should-learn-to-code

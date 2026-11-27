@@ -1,6 +1,5 @@
 ---
 date: 2014-01-29
-layout: post
 aliases:
   - /2014/01/crowdfunded-cryptography
   - /crowdfunded-cryptography

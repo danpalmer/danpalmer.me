@@ -1,6 +1,5 @@
 ---
 date: 2014-01-30
-layout: post
 aliases:
   - /2014/01/stripe-ctf
   - /stripe-ctf

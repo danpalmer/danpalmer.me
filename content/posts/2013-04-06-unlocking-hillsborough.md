@@ -1,6 +1,5 @@
 ---
 date: 2013-04-06
-layout: post
 aliases:
   - /2013/04/unlocking-hillsborough
   - /blog/articles/2013-04-06-unlocking-hillsborough.html

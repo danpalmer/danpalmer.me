@@ -1,6 +1,5 @@
 ---
 date: 2012-12-30
-layout: post
 aliases:
   - /2012/12/heroku-buildpack-for-hammer
   - /blog/articles/2012-12-30-heroku-buildpack-for-hammer.html

@@ -1,6 +1,5 @@
 ---
 date: 2013-10-12
-layout: post
 aliases:
   - /2013/10/objective-c
   - /objective-c

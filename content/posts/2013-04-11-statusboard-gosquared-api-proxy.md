@@ -1,6 +1,5 @@
 ---
 date: 2013-04-11
-layout: post
 aliases:
   - /2013/04/statusboard-gosquared-api-proxy
   - /blog/articles/2013-04-11-statusboard-gosquared-api-proxy.html
