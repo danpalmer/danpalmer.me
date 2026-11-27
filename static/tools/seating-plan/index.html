@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seating Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web@2.5.0/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Seating plans">
+      <div class="sidebar-brand">
+        <md-icon class="brand-icon">table_restaurant</md-icon>
+        <span class="brand-title md-typescale-title-medium">Seating Plans</span>
+      </div>
+      <div class="sidebar-action">
+        <md-fab id="newPlanBtn" variant="primary" label="New plan">
+          <md-icon slot="icon">add</md-icon>
+        </md-fab>
+      </div>
+      <md-list class="plan-list" id="planList" aria-label="Saved seating plans"></md-list>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <div class="workspace">
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <md-icon-button id="mobileMenuBtn" class="mobile-only" aria-label="Toggle plans sidebar">
+            <md-icon>menu</md-icon>
+          </md-icon-button>
+          <div class="plan-title-wrap">
+            <h1 id="activePlanTitle" class="plan-title md-typescale-title-large">Seating Plans</h1>
+            <md-icon-button id="renameActiveBtn" title="Rename plan" aria-label="Rename plan" hidden>
+              <md-icon>edit</md-icon>
+            </md-icon-button>
+          </div>
+        </div>
+        <div class="topbar-center">
+          <md-tabs id="tabsBar" aria-label="Workspace tabs" hidden>
+            <md-primary-tab id="tabEdit" inline-icon active>
+              <md-icon slot="icon">tune</md-icon>
+              Edit
+            </md-primary-tab>
+            <md-primary-tab id="tabPlan" inline-icon>
+              <md-icon slot="icon">event_seat</md-icon>
+              Plan
+            </md-primary-tab>
+          </md-tabs>
+        </div>
+        <div class="topbar-right">
+          <md-filled-button id="runPlanBtn" hidden>
+            <md-icon slot="icon" id="runPlanIcon">auto_awesome</md-icon>
+            <md-circular-progress slot="icon" id="runPlanSpinner" indeterminate class="btn-md-spinner" hidden></md-circular-progress>
+            <span id="runPlanLabel">Make plan</span>
+          </md-filled-button>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <div id="emptyState" class="empty-workspace" hidden>
+          <div class="empty-card">
+            <md-icon class="empty-icon">table_restaurant</md-icon>
+            <h2 class="md-typescale-headline-small">Create a seating plan</h2>
+            <p class="md-typescale-body-medium">Configure tables, add guests and preferences, and let the solver arrange everyone cleanly.</p>
+            <md-filled-button id="emptyNewBtn">
+              <md-icon slot="icon">add</md-icon>
+              New plan
+            </md-filled-button>
+          </div>
+        </div>
+
+        <section id="editView" class="tab-panel edit-view" hidden></section>
+        <section id="planView" class="tab-panel plan-view" hidden>
+          <div class="plan-canvas" id="planCanvas"></div>
+          <aside class="history-rail" aria-label="Plan history">
+            <div class="history-header">
+              <h2 class="md-typescale-title-medium">History</h2>
+              <span class="muted md-typescale-body-small" id="historyCount"></span>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <md-dialog id="planDialog" aria-labelledby="dialogTitle">
+    <div slot="headline" id="dialogTitle">New seating plan</div>
+    <form slot="content" id="dialogForm" method="dialog" class="dialog-form">
+      <p id="dialogMessage" class="dialog-message md-typescale-body-medium" hidden></p>
+      <md-outlined-text-field
+        id="dialogInput"
+        label="Plan name"
+        maxlength="80"
+        autocomplete="off"
+        placeholder="e.g. Annual Team Dinner">
+      </md-outlined-text-field>
+    </form>
+    <div slot="actions">
+      <md-text-button id="dialogCancelBtn" type="button">Cancel</md-text-button>
+      <md-filled-button id="dialogConfirmBtn" type="submit" form="dialogForm">Create</md-filled-button>
+    </div>
+  </md-dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -8,6 +8,12 @@
     - CSS
     - GitHub Actions
 
+- name: Seating Planner
+  year: 2026
+  role: prompter
+  link: /tools/seating-plan
+  description: A constraint-solving tool for creating dining event seating plans.
+
 - name: Painscreek Killings Walkthrough
   year: 2026
   role: prompter
