@@ -3,7 +3,7 @@
 {{ end }}
 
 {{ define "body_classes" }}
-  {{ cond (isset .Params "theme") (print "theme-" .Params.theme) "" }}
+  {{- with .Params.theme }}{{ if ne . "none" }}theme-{{ . }}{{ end }}{{ end -}}
 {{ end }}
 
 {{ define "main" }}
