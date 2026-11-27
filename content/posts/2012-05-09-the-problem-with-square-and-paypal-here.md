@@ -13,11 +13,11 @@ But what about physical payments? I still have to carry cash everywhere, and whe
 
 Square [recently announced](http://gigaom.com/2012/04/25/no-slowing-down-square-processing-5-billion-a-year/) that they are now processing $5 billion a year, up from $4 billion just a month before, and in fact at their current rate of growth they would process \$7 billion this year. Clearly they are taking off in a big way. From the noise of the Twitterverse and popular tech news websites it would seem that every independent coffee shop, café, or ice-cream stand is using them and receiving huge increases in sales because of it. And of course it's beneficial for people as well as businesses because they can take card payments on their phones for the bits and bobs they sell on eBay.
 
-![PayPal Here and Square](/assets/images/blog/mobile-payments-square-paypal.png)
+![PayPal Here and Square](/posts/images/mobile-payments-square-paypal.png)
 
 This is the big one though: [people can pay with their name](https://squareup.com/pay-with-square). I haven't had a chance to use the system unfortunately, but Pay With Square sounds like the revolution I think we all need. I will always have my phone on me, I use it for everything, so if I can 'notify' a shop that I am about to arrive, and pay just by saying my name, I think that is amazing.
 
-![Pay With Square](/assets/images/blog/mobile-payments-pay-with-square.png)
+![Pay With Square](/posts/images/mobile-payments-pay-with-square.png)
 
 _However, there is a problem_.
 
@@ -31,7 +31,7 @@ Over the last decade, Europay, Mastercard and Visa have developed and rolled-out
 
 For those of you who don't know the details of the two systems, here is a brief breakdown:
 
-<img src="/assets/images/blog/mobile-payments-magstripe.jpg" alt="EMV Card"/>
+<img src="/posts/images/mobile-payments-magstripe.jpg" alt="EMV Card"/>
 **Magstripe**
 
 - Static information
@@ -40,7 +40,7 @@ For those of you who don't know the details of the two systems, here is a brief 
 - Very easy to clone
 - Relies on signature verification
 
-<img src="/assets/images/blog/mobile-payments-emv-card.jpg" alt="EMV Card"/>
+<img src="/posts/images/mobile-payments-emv-card.jpg" alt="EMV Card"/>
 **Chip & PIN / EMV**
 
 - Dynamic information
@@ -80,7 +80,7 @@ It appears to me, from watching the news coverage of Square and PayPal Here, tha
 
 While researching for this article I stumbled upon [iZettle](https://www.izettle.com/), a Swedish company attempting to be the Square of Europe. While they haven't yet launched, they have raised money from investors and seem to have a fairly complete system lined up, featuring an iPhone app and an iPad app with more functionality for shops (that both look very similar to Square's offerings).
 
-<center><img src="/assets/images/blog/mobile-payments-izettle-reader.jpg" alt="iZettle Reader"/></center>
+<center><img src="/posts/images/mobile-payments-izettle-reader.jpg" alt="iZettle Reader"/></center>
 
 iZettle has solved some of the issues that payment services coming from the US will face, they have developed the far more complex hardware required into a low cost device, which they will be giving away for free. They have been approved by the EMV standards body, which means they could probably roll out throughout Europe fairly quickly. And along with both of these things it seems like they will provide a very similar solution to Square with daily deposits and no monthly fees. Have we found the perfect product for Europe?
 
