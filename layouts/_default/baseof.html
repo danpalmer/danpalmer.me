@@ -38,11 +38,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     {{ $mainSass := resources.Get "styles/main.scss" }}
-    {{ $mainStyle := $mainSass | toCSS | minify }}
-    <link rel="stylesheet" type="text/css" href="{{ $mainStyle.Permalink }}" />
+    {{ $mainStyle := $mainSass | toCSS | minify | fingerprint }}
+    <link rel="stylesheet" type="text/css" href="{{ $mainStyle.RelPermalink }}" integrity="{{ $mainStyle.Data.Integrity }}" />
 
-    {{ $syntaxStyle := resources.Get "styles/syntax.css" | minify }}
-    <link rel="stylesheet" type="text/css" href="{{ $syntaxStyle.Permalink }}" />
+    {{ $syntaxStyle := resources.Get "styles/syntax.css" | minify | fingerprint }}
+    <link rel="stylesheet" type="text/css" href="{{ $syntaxStyle.RelPermalink }}" integrity="{{ $syntaxStyle.Data.Integrity }}" />
   </head>
   <body class="{{ block "body_classes" . }}{{ end }}">
     <div>
