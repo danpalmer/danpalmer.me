@@ -20,7 +20,7 @@ a.post-colophon-link:visited {
     padding: 1rem 0;
     border-radius: 0.5rem;
 
-    overflow: scroll;
+    overflow-x: auto;
 
     font-size: 0.875rem !important;
     &::-webkit-scrollbar {
