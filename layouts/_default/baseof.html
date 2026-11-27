@@ -37,12 +37,10 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    {{ $mainSass := resources.Get "styles/main.scss" }}
-    {{ $mainStyle := $mainSass | toCSS | minify | fingerprint }}
-    <link rel="stylesheet" type="text/css" href="{{ $mainStyle.RelPermalink }}" integrity="{{ $mainStyle.Data.Integrity }}" />
-
-    {{ $syntaxStyle := resources.Get "styles/syntax.css" | minify | fingerprint }}
-    <link rel="stylesheet" type="text/css" href="{{ $syntaxStyle.RelPermalink }}" integrity="{{ $syntaxStyle.Data.Integrity }}" />
+    {{ $mainStyle := resources.Get "styles/main.scss" | toCSS }}
+    {{ $syntaxStyle := resources.Get "styles/syntax.css" }}
+    {{ $bundle := slice $mainStyle $syntaxStyle | resources.Concat "styles/main.css" | minify | fingerprint }}
+    <link rel="stylesheet" type="text/css" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" />
   </head>
   <body class="{{ block "body_classes" . }}{{ end }}">
     <div>
