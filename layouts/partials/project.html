@@ -1,41 +1,25 @@
+{{- $url := cond (isset . "link") .link (printf "https://github.com/%s" .repo) -}}
+{{- $ariaLabel := cond (isset . "link") (printf "Open %s" .name) (printf "Open %s on GitHub" .name) -}}
 <article class="relative nl3 nr3 ph3 pv3 br4 hover-bg-light-gray">
   <div class="flex items-baseline justify-between">
     <div class="pr3">
       <strong>{{ .name }}</strong>
       <span class="ml2 silver">{{ .year }}</span>
     </div>
-    {{ with .link }}
-      <a
-        class="relative z-1 link gray underline-hover nowrap"
-        href="{{ . }}"
-        target="_blank"
-        rel="noopener"
-        tabindex="-1"
-      >Open <span aria-hidden="true">↗</span></a>
-    {{ else }}
-      <a
-        class="relative z-1 link gray underline-hover nowrap"
-        href="https://github.com/{{ .repo }}"
-        tabindex="-1"
-      >{{ .repo }}</a>
-    {{ end }}
+    <a
+      class="link gray underline-hover nowrap"
+      href="{{ $url }}"
+      target="_blank"
+      rel="noopener"
+      aria-label="{{ $ariaLabel }}"
+    >
+      <span class="absolute absolute--fill" aria-hidden="true"></span>
+      {{- if .link -}}
+        Open <span aria-hidden="true">↗</span>
+      {{- else -}}
+        {{ .repo }}
+      {{- end -}}
+    </a>
   </div>
   <p class="mt1 mb0 lh-copy">{{ .description }}</p>
-  {{ with .link }}
-    <a
-      class="absolute absolute--fill"
-      href="{{ . }}"
-      target="_blank"
-      rel="noopener"
-      aria-label="Open {{ $.name }}"
-    ></a>
-  {{ else }}
-    <a
-      class="absolute absolute--fill"
-      href="https://github.com/{{ .repo }}"
-      target="_blank"
-      rel="noopener"
-      aria-label="Open {{ .name }} on GitHub"
-    ></a>
-  {{ end }}
 </article>
